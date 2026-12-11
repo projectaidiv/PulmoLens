@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 DIR = Path(__file__).parent / "model"
 
 def ready():
-    return (DIR / "model.keras").exists() and (DIR / "meta.npz").exists()
+    return (DIR / "model.keras").exists() and (DIR / "meta.npz").exists() and (DIR / "gate.keras").exists()
 
 @st.cache_resource
 def load():
@@ -17,11 +17,20 @@ def load():
                                   m.get_layer("gap").output, m.output])
     return m, parts, dict(np.load(DIR / "meta.npz"))
 
+@st.cache_resource
+def load_gate():
+    """موديل البوابة: هل دي أشعة صدر أصلًا؟"""
+    from tensorflow import keras
+    return keras.models.load_model(DIR / "gate.keras", compile=False)
+
 def analyze(img):
     import tensorflow as tf
     img = ImageOps.exif_transpose(img).convert("RGB").resize((224, 224))
     x = np.asarray(img, dtype="float32")
     if np.mean(x.max(axis=2) - x.min(axis=2)) > 15:  # الأشعة رمادية
+        return None
+    gray = np.repeat(np.asarray(img.convert("L"), dtype="float32")[..., None], 3, axis=2)
+    if float(load_gate()(gray[None], training=False)[0, 0]) < 0.9:  # البوابة
         return None
     m, parts, meta = load()
     w = m.get_layer("out").get_weights()[0][:, 0]

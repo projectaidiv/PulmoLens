@@ -1,8 +1,16 @@
 # PulmoLens: فحص أشعة الصدر (Normal / Abnormal)
 
-1. **Colab:** ارفع `training/train_colab.ipynb`، اختار T4 GPU، ثم Run all.
-2. فك `results.zip`: حط `model.keras` و `meta.npz` في فولدر `model`، وبدّل `requirements.txt` باللي نزل.
-3. **GitHub:** ارفع كل الملفات، ومنها فولدر `.streamlit`. من غير Git LFS. لو الموديل أكبر من 25MB ارفعه بـ GitHub Desktop.
-4. **Streamlit Cloud:** Main file = `app.py`، ومن Advanced settings اختار Python 3.12.
+## 1) GitHub
+ارفع كل ملفات المشروع (بما فيها فولدر `.streamlit`) على مستودع جديد.
+
+## 2) التدريب على Colab (من غير أي تدخل)
+1. ارفع `training/train_all.ipynb` على https://colab.research.google.com
+2. Runtime ← Change runtime type ← **T4 GPU** ← Save.
+3. Runtime ← **Run all**، وسيبه (حوالي 40 لـ 60 دقيقة). بيحمّل الداتا من Kaggle ويدرّب الموديل والبوابة لوحده.
+4. في الآخر هينزل `PulmoLens_model_files.zip`: فكه **على فولدر المشروع** ووافق على الاستبدال (بيحط `model.keras` و `gate.keras` و `meta.npz` في `model/` ويحدّث `requirements.txt`).
+5. ارفع الملفات الجديدة على GitHub. لو الموديل أكبر من 25MB ارفعه بـ GitHub Desktop.
+
+## 3) Streamlit Cloud
+New app ← اختار المستودع ← Main file = `app.py` ← من Advanced settings اختار **Python 3.12** ← Deploy.
 
 > مشروع تعليمي وليس تشخيصًا طبيًا.
