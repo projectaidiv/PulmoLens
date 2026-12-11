@@ -40,9 +40,9 @@ if not ready():
 left, right = st.columns([1, 2], gap="large")
 with left:
     f = st.file_uploader(t["up"], type=["png", "jpg", "jpeg"])
-    go = st.button(t["btn"], type="primary", disabled=f is None, use_container_width=True)
+    go = st.button(t["btn"], type="primary", disabled=f is None)
     if f:
-        st.image(f, caption=t["orig"], use_container_width=True)
+        st.image(f, caption=t["orig"])
 with right:
     if not (f and go):
         st.info(t["empty"]); st.stop()
