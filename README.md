@@ -6,7 +6,7 @@
 ## 2) التدريب على Colab (من غير أي تدخل)
 1. ارفع `training/train_all.ipynb` على https://colab.research.google.com
 2. Runtime ← Change runtime type ← **T4 GPU** ← Save.
-3. Runtime ← **Run all**، وسيبه (حوالي 40 لـ 60 دقيقة). بيحمّل الداتا من Kaggle ويدرّب الموديل والبوابة لوحده.
+3. Runtime ← **Run all**، وسيبه (حوالي 10 لـ 15 دقيقة غير وقت تحميل الداتا). بيحمّل الداتا من Kaggle ويدرّب الموديل والبوابة لوحده.
 4. في الآخر هينزل `PulmoLens_model_files.zip`: فكه **على فولدر المشروع** ووافق على الاستبدال (بيحط `model.keras` و `gate.keras` و `meta.npz` في `model/` ويحدّث `requirements.txt`).
 5. ارفع الملفات الجديدة على GitHub. لو الموديل أكبر من 25MB ارفعه بـ GitHub Desktop.
 
